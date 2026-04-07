@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minecraft Server Guide</title>
+    <link rel="stylesheet" href="css/style.css" type="text/css" />
+  </head>
+  <body>
+    <h1>Minecraft Server Guide</h1>
+    <p>
+      Привет! Это гайд по созданию собственного маинкрафт-сервера в локальной
+      сети.
+    </p>
+    <p>Первое, что вам нужно сделать это:</p>
+    <ol>
+      <li>Иметь базовые знания работы с компьютером</li>
+      <li>Не боятся читать логи</li>
+      <li>Не боятся терминала</li>
+      <li>Правильно настроить этот гайд, чтобы работали все кнопки.</li>
+    </ol>
+    <h2>Настройка гайда</h2>
+    <p>
+      Для корректной настройки вам надо в точности следовать шагам в инструкции.
+    </p>
+    <ol>
+      <li>
+        Установите Visual Studio Code по ссылке:
+        <a href="https://code.visualstudio.com/download" target="_blank">
+          VS Code</a
+        >.
+        <!-- Опять Prettier-->
+        <i class="ps">P.S. Если сайт не грузит, используйте VPN.</i>
+        <h3>Настройки установщика</h3>
+        <ol>
+          <li>
+            Выберите вашу операционную систему и скачайте файл установщика,
+            который подходит под вашу архитектуру процессора (чаще всего это
+            x86_64). Но на сайте достаточно нажать на большую кнопку
+            <b>Install</b>.
+          </li>
+          <li>Запустите установочный файл</li>
+          <li>
+            Установите галочки, как показано на скриншотах далее:
+            <br />
+            <img src="images/screenshots/installation/1.png" alt="Скриншот 1" />
+            <br />
+            <img src="images/screenshots/installation/2.png" alt="Скриншот 2" />
+            <br />
+            <img src="images/screenshots/installation/3.png" alt="Скриншот 3" />
+            <br />
+            <img src="images/screenshots/installation/4.png" alt="Скриншот 4" />
+            <br />
+            <i class="ps">
+              P.S. Галочку "Добавить ярлык на рабочий стол" устанавливайте по
+              желанию, остальные обязательны, для корректной работы.
+            </i>
+          </li>
+          <li>Перезагрузите компьютер</li>
+        </ol>
+        <h3>Настройка редактора</h3>
+        <ol>
+          <li>
+            Запустите VS Code в папке гайда. Для этого перейдите в папку, в
+            которую вы распаковали архив, нажмите ПКМ по пустой области и
+            выберите: "<i>Открыть с помощью Code</i>"
+          </li>
+          <li>
+            Перейдите во вкладку "<i>Extensions</i>" нажав на соответствующую
+            кнопку на левой боковой панели, или сочетанием клавиш
+            <i>Ctrl + Shift + X</i>
+          </li>
+          <li>
+            Нажмите на три точки в правом верхнем углу открывшейся панели и
+            выберите пункт "<i>Install From VSIX</i>"
+          </li>
+          <li>
+            Выберите файл "<i>ritwickdey.LiveServer-5.7.10.vsix</i>", который
+            находится в корневой папке гайда (там же где и этот файл)
+          </li>
+          <li>
+            Во вкладке <i>Extensions</i> должно появится расширение "<i
+              >Live Server</i
+            ><!-- Сори, это Prettier -->", если это так, поздравляю, вы всё
+            сделали правильно, если нет - подождите немного, если ничего не
+            поменялось - повторите действия из инструкции.
+          </li>
+          <li>
+            В правом нижнем углу нажмите кнопку "<i>Go Live</i>", после чего у
+            вас откроется браузер и запустится этот же файл, но уже все кнопки
+            должны работать. Также должна появится иконка страницы.
+          </li>
+        </ol>
+      </li>
+    </ol>
+    <hr />
+    Поздравляю! Настройка редактора завершена, пришло время разбираться с
+    <b>сервером</b>!
+    <h2>Сервер</h2>
+    <p>
+      Итак, первое, что вам нужно сделать - определиться с ядром сервера. От
+      ядра зависит многое от поддерживаемых плагинов (и поддерживает ли оно их
+      вообще) до настроек самого ядра и на сколько сильно оно приближено к
+      ваниле.<br />Ниже представлена табличка с некоторым количеством ядер и их
+      краткое описание.
+    </p>
+    <table>
+      <caption>
+        Ядра серверов маинкрафт
+      </caption>
+      <thead>
+        <tr>
+          <th class="medium">Название ядра</th>
+          <th>Описание ядра</th>
+          <th class="small">Поддерживает плагины?</th>
+          <th class="small">Поддерживает моды?</th>
+          <th>Версии</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://getbukkit.org/download/vanilla">Vanilla</a></td>
+          <td>Самый базовый маинкрафт без модификаций</td>
+          <td class="center">Нет</td>
+          <td class="center">Нет</td>
+          <td class="center">1.2.5 - 1.21</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://spongepowered.org/downloads/spongevanilla">
+              SpongeVanilla
+            </a>
+          </td>
+          <td>Добавляет SpongeAPI в ванильное ядро майнкрафт</td>
+          <td class="center">Нет</td>
+          <td class="center">Нет</td>
+          <td class="center">1.8 - 1.21.5</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://getbukkit.org/download/craftbukkit">CraftBukkit</a>
+          </td>
+          <td>
+            Является самым одним из первых ядер с поддержкой плагинов, но имеет
+            не лучшую оптимизацию, так же мало настроек
+          </td>
+          <td class="center">Да</td>
+          <td class="center">Нет</td>
+          <td class="center">1.0.0 - 1.21</td>
+        </tr>
+        <tr>
+          <td><a href="https://getbukkit.org/download/spigot">Spigot</a></td>
+          <td>
+            Тоже является не лучшим решением, но имеет более хорошую оптимизацию
+            и большее кол-во настроек чем CraftBukkit
+          </td>
+          <td class="center">Да</td>
+          <td class="center">Нет</td>
+          <td class="center">1.4.6 - 1.21</td>
+        </tr>
+        <tr>
+          <td><a href="https://papermc.io/">Paper (PaperSpigot)</a></td>
+          <td>
+            По моему мнению самое норм ядро, т.к. с ним работают большинство
+            плагинов и у него хорошая оптимизация.
+          </td>
+          <td class="center">Да</td>
+          <td class="center">Нет</td>
+          <td class="center">1.7.10 - 1.21.10</td>
+        </tr>
+        <tr>
+          <td><a href="https://purpurmc.org/">PurPur</a></td>
+          <td>
+            Еще одно хорошее ядро, имеет широкую настройку, хорошую оптимизацию
+            и некоторые уникальные фишки
+          </td>
+          <td class="center">Да</td>
+          <td class="center">Нет</td>
+          <td class="center">1.14 - 1.21.10</td>
+        </tr>
+        <tr>
+          <td><a href="https://pufferfish.host/downloads">PufferFish</a></td>
+          <td>Хорошее ядро для ванильных серверов, форк PaperSpigot</td>
+          <td class="center">Да</td>
+          <td class="center">Нет</td>
+          <td class="center">1.17.1, 1.18.2, 1.19.4, 1.20.4, 1.21.8</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/PatinaMC/Patina">Patina</a></td>
+          <td>
+            После 1.19 ядро довольно хорошо подходит для серверов. Большое
+            кол-во настроек и нормальная производительность.
+          </td>
+          <td class="center">Да</td>
+          <td class="center">Нет</td>
+          <td class="center">1.16.5 - 1.21.1</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/PlazmaMC/PlazmaBukkit">Plazma</a></td>
+          <td>
+            Форк Paper-а, который включает в себя некоторые патчи PurPur и
+            Pufferfish, а так же имеет встроенную систему Анти-Репортов и
+            некоторые другие особенности.
+          </td>
+          <td class="center">Да</td>
+          <td class="center">Нет</td>
+          <td class="center">1.19.4 - 1.21.4</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/TECHNOVE/Airplane/">Airplane</a></td>
+          <td>
+            Стабильное ядро с хорошей производительностью и большим кол-вом
+            настроек.
+          </td>
+          <td class="center">Да</td>
+          <td class="center">Нет</td>
+          <td class="center">1.16 - 1.17.1</td>
+        </tr>
+        <tr>
+          <td><a href="https://papermc.io/downloads/folia">Foila</a></td>
+          <td>
+            Ядро имеет многопоточность, благодаря этому имеет неплохую
+            производительность, но требует хорошего оборудования, так же
+            необходимо модифицировать плагины для их работы.
+          </td>
+          <td class="center">Да</td>
+          <td class="center">Нет</td>
+          <td class="center">1.19.4 - 1.21.8</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Вот и закончились ванильные ядра, переходим к ядрам с поддержкой модов!
+    </p>
+    <script src="js/main.js"></script>
+    <footer>
+      <p>Игорь Гребенчиков © 2026</p>
+    </footer>
+  </body>
+</html>
+
+<!-- Пример поля с кодом
+<div class="copy_text">
+      <img
+        src="images/copy_icon.png"
+        alt="copy-button"
+        class="copy_text"
+        onclick="copy_text('Hello there')"
+      />
+      Text to copy Lorem ipsum dolor sit amet consectetur adipisicing elit.
+      Tempora adipisci, magnam ipsum eos, explicabo aspernatur architecto
+      dolores ea cumque deleniti exercitationem, est consectetur quod vel
+      reiciendis repudiandae molestiae reprehenderit corrupti.
+</div>
+-->
